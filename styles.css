@@ -31,6 +31,9 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 body {
   background: var(--paper);
@@ -512,3 +515,20 @@ p, .panel p, .chapter-meta p, .bio p, .foot-bio, .ab-body p, .project-link .info
 .art-grid.js-stack { columns: auto; display: flex; flex-direction: column; gap: var(--gap); }
 .art-grid.js-stack .art { margin: 0; transform: none; }
 .art-grid.js-scatter { padding-bottom: 240px; }
+/* ChargeNet logo panels */
+.logo-panel { background: #fff; border: 1px solid #ececea; padding: clamp(28px, 6vw, 72px); display: flex; flex-direction: column; align-items: center; }
+.logo-panel img { width: 100%; max-width: 560px; height: auto; }
+.logo-panel--tall img { max-width: 300px; }
+.logo-panel figcaption { align-self: flex-start; margin-top: 24px; }
+/* Logo lockups side by side */
+.logo-pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
+.logo-pair .logo-panel { justify-content: center; aspect-ratio: 4 / 3; padding: clamp(20px, 4vw, 48px); }
+.logo-pair .logo-panel img { max-width: 88%; }
+.logo-pair .logo-panel--tall img { max-width: 62%; max-height: 100%; width: auto; }
+@media (max-width: 600px) { .logo-pair { grid-template-columns: minmax(0, 1fr); } }
+
+/* Reveal on scroll (only once JS is running, so content is never hidden without it) */
+.reveal-ready .reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s cubic-bezier(.2,.65,.3,1), transform .8s cubic-bezier(.2,.65,.3,1); }
+.reveal-ready .reveal.is-in { opacity: 1; transform: none; }
+.reveal-ready .art img.reveal { transform: translateY(24px) scale(.985); }
+.reveal-ready .art img.reveal.is-in { transform: none; }

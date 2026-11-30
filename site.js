@@ -38,9 +38,11 @@
     var open = function (i) {
       show(i);
       if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+      if (window.__lenis) window.__lenis.stop();
       dlg.focus();
     };
     var close = function () { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); };
+    dlg.addEventListener('close', function () { if (window.__lenis) window.__lenis.start(); });
     prevBtn.addEventListener('click', function (e) { e.stopPropagation(); show(index - 1); });
     nextBtn.addEventListener('click', function (e) { e.stopPropagation(); show(index + 1); });
     dlg.querySelector('.lb-close').addEventListener('click', close);
@@ -180,4 +182,43 @@
       try { navigator.clipboard.writeText(text).then(done, select); } catch (e) { select(); }
     });
   });
+})();
+
+/* Smooth scrolling (Lenis) and reveal-on-scroll */
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Smooth, eased wheel scrolling. Touch scrolling stays native.
+  if (!reduce && window.Lenis) {
+    var lenis = new window.Lenis({ duration: 1.1, easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); }, anchors: true });
+    window.__lenis = lenis;
+    var raf = function (time) { lenis.raf(time); requestAnimationFrame(raf); };
+    requestAnimationFrame(raf);
+  }
+
+  // Subtle fade-and-rise as elements enter the viewport
+  if (reduce || !('IntersectionObserver' in window)) return;
+  var selector = [
+    '.home-intro .statement', '.home-intro .services', '.section-head > *', '.card', '.feature', '.duo-item', '.scatter a',
+    '.page-head .intro > *', '.page-head > .mono-label',
+    '.cs-head .lede > *', '.cs-head .facts',
+    '.chapter-meta > *', '.chapter-body > *', '.swatch', '.grad',
+    '.project', '.art img',
+    '.ab-key', '.ab-body > *', '.ab-list li', '.ab-list-k',
+    '.contact-main > *', '.bio > *',
+    '.site-foot > *'
+  ].join(',');
+  var els = Array.prototype.slice.call(document.querySelectorAll(selector));
+  if (!els.length) return;
+  document.documentElement.classList.add('reveal-ready');
+  els.forEach(function (el) { el.classList.add('reveal'); });
+  var io = new IntersectionObserver(function (entries) {
+    var batch = entries.filter(function (e) { return e.isIntersecting; });
+    batch.forEach(function (e, i) {
+      e.target.style.transitionDelay = Math.min(i * 70, 350) + 'ms';
+      e.target.classList.add('is-in');
+      io.unobserve(e.target);
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  els.forEach(function (el) { io.observe(el); });
 })();
