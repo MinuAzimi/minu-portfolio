@@ -222,3 +222,35 @@
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
   els.forEach(function (el) { io.observe(el); });
 })();
+
+/* Sticky menu: slides back in when the viewer scrolls up, hides on the way down */
+(function () {
+  var nav = document.querySelector('nav.nav');
+  if (!nav) return;
+  var bar = document.createElement('div');
+  bar.className = 'nav-sticky';
+  bar.innerHTML = '<div class="wrap"></div>';
+  var copy = nav.cloneNode(true);
+  copy.setAttribute('aria-label', 'Main');
+  bar.firstChild.appendChild(copy);
+  document.body.appendChild(bar);
+  var lastY = window.scrollY, shown = false, ticking = false;
+  var set = function (v) {
+    if (v === shown) return;
+    shown = v;
+    bar.classList.toggle('is-shown', v);
+  };
+  var check = function () {
+    ticking = false;
+    var y = window.scrollY, dy = y - lastY;
+    var past = y > nav.getBoundingClientRect().bottom + y + 40;
+    if (!past || y < 120) set(false);
+    else if (dy < -4) set(true);
+    else if (dy > 4) set(false);
+    lastY = y;
+  };
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(check); }
+  }, { passive: true });
+})();
+

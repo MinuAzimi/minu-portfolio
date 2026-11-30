@@ -532,3 +532,25 @@ p, .panel p, .chapter-meta p, .bio p, .foot-bio, .ab-body p, .project-link .info
 .reveal-ready .reveal.is-in { opacity: 1; transform: none; }
 .reveal-ready .art img.reveal { transform: translateY(24px) scale(.985); }
 .reveal-ready .art img.reveal.is-in { transform: none; }
+
+/* Sticky menu that reappears on scroll up */
+.nav-sticky {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+  padding-top: env(safe-area-inset-top, 0px);
+  background: rgba(252, 252, 252, .94);
+  -webkit-backdrop-filter: saturate(1.2) blur(10px); backdrop-filter: saturate(1.2) blur(10px);
+  border-bottom: 1px solid rgba(0, 0, 0, .06);
+  transform: translateY(-100%); visibility: hidden;
+  transition: transform .35s cubic-bezier(.2,.65,.3,1), visibility 0s linear .35s;
+}
+.nav-sticky.is-shown { transform: none; visibility: visible; transition: transform .35s cubic-bezier(.2,.65,.3,1), visibility 0s; }
+.nav-sticky .nav { padding-block: 16px; }
+.nav-sticky .nav a, .nav-sticky .brand { color: var(--ink); }
+
+/* Home statement box: dusty rose + oxblood */
+:root { --rose: #e7c3bf; --oxblood: #4a1f1f; }
+.statement { background: var(--rose); color: var(--oxblood); }
+.statement h1 { color: var(--oxblood); }
+.statement .btn, .statement .btn.on-mauve { border-color: var(--oxblood); color: var(--oxblood); }
+.statement .btn:hover, .statement .btn.on-mauve:hover { background: var(--oxblood); color: var(--rose); }
+.statement .btn:focus-visible { outline-color: var(--oxblood); }
